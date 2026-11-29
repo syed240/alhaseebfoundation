@@ -1,0 +1,4 @@
+User-Agent: *
+Allow: /
+
+Sitemap: https://al-haseeb-foundation.vercel.app/sitemap.xml

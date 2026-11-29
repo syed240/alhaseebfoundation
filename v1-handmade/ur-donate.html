@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>عطیہ | الحسیب فاؤنڈیشن</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="rtl">
+<a class="skip" href="#main">مرکزی مواد پر جائیں</a>
+<div class="topbar"><div class="wrap topbar-in">
+  <span dir="ltr">+92 333 3461751</span><span dir="ltr">+92 312 0368465</span>
+  <span class="addr">مکان نمبر 36/E/27، کورنگی نمبر 6، کراچی، پاکستان</span>
+  <a href="donate.html" class="lang">English</a>
+</div></div>
+<header class="site-header"><div class="wrap header-in">
+  <a href="ur.html" class="brand"><img src="https://al-haseeb-foundation.vercel.app/brand/al-haseeb-badge.png" alt="" width="40" height="40"><span>الحسیب فاؤنڈیشن</span></a>
+  <nav id="nav" class="nav">
+      <a href="ur.html">ہوم</a>
+      <a href="ur-about.html">ہمارے بارے میں</a>
+      <a href="ur-testimonials.html">تاثرات</a>
+      <a href="ur-essentials.html">ہماری اشیاء</a>
+      <a href="ur-how-it-works.html">طریقۂ کار</a>
+      <a href="ur-news.html">خبریں</a>
+      <a href="ur-media.html">میڈیا</a>
+      <a href="ur-gallery.html">گیلری</a>
+      <a href="ur-contact.html">رابطہ</a>
+  </nav>
+  <a href="ur-donate.html" class="btn btn-gold">عطیہ دیں</a>
+  <button class="menu" aria-label="مینو" onclick="document.getElementById('nav').classList.toggle('open')">☰</button>
+</div></header>
+<main id="main">
+<section class="page-hero dark"><div class="wrap narrow">
+  <p class="eyebrow gold">عطیہ</p><h1>الحسیب فاؤنڈیشن کا ساتھ دیں</h1><p class="lead2">منتخب کریں کہ آپ کس کام میں مدد کرنا چاہتے ہیں، کہاں سے عطیہ دے رہے ہیں اور کتنا۔ اس میں تقریباً ایک منٹ لگتا ہے۔</p></div></section><section class="section "><div class="wrap"><div class="two top"><form class="card form" id="donate-form" novalidate>
+      <h2><span class="n">1</span>منتخب کریں آپ کس چیز میں مدد کرنا چاہتے ہیں</h2>
+      <div class="opts"><label class="opt"><input type="radio" name="cause" value="need" data-label="جہاں سب سے زیادہ ضرورت ہو" checked><span><b>جہاں سب سے زیادہ ضرورت ہو</b><small>فاؤنڈیشن آپ کا عطیہ وہاں لگائے گی جہاں اس کا سب سے زیادہ فائدہ ہو۔</small></span></label><label class="opt"><input type="radio" name="cause" value="food" data-label="اشیائے خورونوش"><span><b>اشیائے خورونوش</b><small>کراچی کے گھرانوں کے لیے آٹا، گھی، تیل، دال اور چاول کو سستا رکھنے میں مدد۔</small></span></label><label class="opt"><input type="radio" name="cause" value="zakat" data-label="زکوٰۃ"><span><b>زکوٰۃ</b><small>الگ رکھی جاتی ہے اور صرف زکوٰۃ کے مستحق کاموں پر خرچ ہوتی ہے۔</small></span></label><label class="opt"><input type="radio" name="cause" value="sadaqah" data-label="صدقہ"><span><b>صدقہ</b><small>فاؤنڈیشن کے کمیونٹی کاموں کے لیے عمومی صدقہ۔</small></span></label></div>
+      <h2><span class="n">2</span>عطیہ</h2>
+      <div class="row3">
+        <label>اپنا ملک منتخب کریں<select id="d-country"><option value="PK">پاکستان</option><option value="AE">متحدہ عرب امارات</option><option value="SA">سعودی عرب</option><option value="GB">برطانیہ</option><option value="US">امریکہ</option><option value="CA">کینیڈا</option><option value="AU">آسٹریلیا</option><option value="QA">قطر</option><option value="KW">کویت</option><option value="OM">عمان</option><option value="BH">بحرین</option><option value="DE">جرمنی</option><option value="XX">کوئی اور ملک</option></select></label>
+        <label>کرنسی<select id="d-cur"><option>PKR</option><option>USD</option><option>GBP</option><option>EUR</option><option>AED</option><option>SAR</option><option>CAD</option><option>AUD</option></select></label>
+      </div>
+      <p class="lbl">عطیے کی قسم</p>
+      <div class="seg" id="d-type"><button type="button" class="on" data-v="once">ایک بار</button><button type="button" data-v="monthly">ماہانہ</button></div>
+      <p class="lbl">رقم منتخب کریں</p>
+      <div class="seg amts" id="d-amts"></div>
+      <label id="d-other-wrap" hidden>دیگر رقم<input type="number" min="1" id="d-other" inputmode="numeric"></label>
+      <h2><span class="n">3</span>آپ کی تفصیلات</h2>
+      <label>پورا نام *<input name="name" required></label>
+      <label>ای میل *<input name="email" type="email" required></label>
+      <label>فون (اختیاری)<input name="phone" type="tel"></label>
+      <label class="chk"><input type="checkbox" name="anon"> میرا عطیہ گمنام رکھیں</label>
+      <p class="summary" id="d-sum"></p>
+      <button class="btn btn-gold" type="submit">ادائیگی کی طرف بڑھیں</button>
+      <p class="form-msg" id="d-msg" role="status"></p>
+      <p class="muted small">اس صفحے پر ہم کبھی کارڈ یا بینک کی تفصیلات نہیں مانگتے۔ ادائیگی پیمنٹ فراہم کنندہ کے محفوظ صفحے پر ہوتی ہے۔</p>
+    </form>
+    <aside class="stack">
+      <div class="card"><h3>آپ کا عطیہ کہاں جاتا ہے</h3>
+        <p>عطیات کراچی میں فاؤنڈیشن کے کمیونٹی کاموں میں لگتے ہیں، جن کا آغاز روزمرہ اشیائے خورونوش کو سستا رکھنے سے ہو رہا ہے۔</p>
+        <p>زکوٰۃ دیگر عطیات سے الگ رکھی جاتی ہے اور صرف زکوٰۃ کے مستحق کاموں پر خرچ ہوتی ہے۔</p></div>
+      <div class="card"><h3>خود آ کر عطیہ دینا چاہتے ہیں؟</h3>
+        <p>فون کریں <span dir="ltr">+92 333 3461751</span> یا ہمارے مرکزی دفتر تشریف لائیں۔</p>
+        <p dir="ltr" class="num">+92 333 3461751<br>+92 312 0368465</p>
+        <p>مکان نمبر 36/E/27، کورنگی نمبر 6، کراچی، پاکستان</p></div>
+    </aside></div></div></section>
+
+</main>
+<footer class="dark footer">
+  <div class="wrap fgrid">
+    <div>
+      <h3>الحسیب فاؤنڈیشن</h3>
+      <p class="urdu gold">کھیت سے دسترخوان تک</p>
+      <p>کراچی کی ایک کمیونٹی تنظیم، جو روزمرہ کی خوراکی اشیاء مناسب قیمت پر فراہم کرنے سے آغاز کر رہی ہے۔</p>
+    </div>
+    <div><p class="eyebrow gold small">فوری لنکس</p><ul><li><a href="ur.html">ہوم</a></li><li><a href="ur-about.html">ہمارے بارے میں</a></li><li><a href="ur-testimonials.html">تاثرات</a></li><li><a href="ur-essentials.html">ہماری اشیاء</a></li><li><a href="ur-how-it-works.html">طریقۂ کار</a></li><li><a href="ur-news.html">خبریں</a></li><li><a href="ur-media.html">میڈیا</a></li><li><a href="ur-gallery.html">گیلری</a></li><li><a href="ur-contact.html">رابطہ</a></li></ul></div>
+    <div>
+      <p class="eyebrow gold small">رابطہ</p>
+      <p>مرکزی دفتر<br>مکان نمبر 36/E/27، کورنگی نمبر 6، کراچی، پاکستان</p>
+      <p dir="ltr" class="num">+92 333 3461751<br>+92 312 0368465</p>
+      <a href="ur-donate.html" class="btn btn-gold">عطیہ دیں</a>
+    </div>
+  </div>
+  <div class="wrap copy">© 2026 الحسیب فاؤنڈیشن۔</div>
+</footer>
+<script src="page.js"></script>
+</body>
+</html>
