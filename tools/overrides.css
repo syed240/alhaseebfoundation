@@ -1,0 +1,327 @@
+/* Active menu item = the page the user is on: bold, and a gold underline (desktop) / gold bar (mobile).
+   On a web server the mirrored stylesheet already does this. The double-click copy (offline/)
+   marks the item with data-offline-active, styled here. */
+header nav.xl\:block > ul > li > a[data-offline-active],
+header nav.xl\:block > ul > li > button[data-offline-active] {
+  font-weight: 700;
+  color: #102d24;
+  position: relative;
+}
+header nav.xl\:block > ul > li > a[data-offline-active]::after,
+header nav.xl\:block > ul > li > button[data-offline-active]::after {
+  content: "";
+  position: absolute;
+  left: 4px; right: 4px; bottom: 4px;
+  height: 2px;
+  background: #c8a45c;
+}
+header nav:not(.xl\:block) a[data-offline-active] {
+  font-weight: 700;
+  color: #102d24;
+  box-shadow: inset 3px 0 0 #c8a45c;
+}
+[dir="rtl"] header nav:not(.xl\:block) a[data-offline-active] { box-shadow: inset -3px 0 0 #c8a45c; }
+
+/* Language button (اردو / English) sits right beside "Donate Now" in the header, at every width.
+   The original only shows it there between 640px and 768px and otherwise in the dark top bar. */
+a[hreflang]:not(header a) { display: none !important; }              /* the one in the dark top bar */
+header .container-site > div > a[hreflang] {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 18px;
+  border: 2px solid rgba(16, 45, 36, .28);
+  border-radius: 9999px;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1;
+  color: #102d24;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color .2s, color .2s, border-color .2s;
+}
+header .container-site > div > a[hreflang]:hover {
+  background: #102d24;
+  border-color: #102d24;
+  color: #f7f4eb;
+  text-decoration: none;
+}
+
+/* Home hero Urdu tagline ("... معیار اور اعتماد") is longer now: one line on wide screens, balanced lines on small ones. */
+p.font-nastaliq.rise-3 { text-wrap: balance; }
+@media (min-width: 1024px) { p.font-nastaliq.rise-3 { white-space: nowrap; } }
+
+/* ---------- Founder's message on Testimonials (tools/founder-message.js) ---------- */
+.fm-head {
+  margin-top: 18px; color: #102d24; font-weight: 700; font-size: 13px;
+  letter-spacing: .12em; text-transform: uppercase;
+}
+:lang(ur) .fm-head { letter-spacing: 0; text-transform: none; font-size: 18px; }
+.fm-list { margin: 10px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.fm-list li { position: relative; padding-inline-start: 22px; color: #3d4a45; font-size: 16px; line-height: 1.7; }
+:lang(ur) .fm-list li { font-size: 17px; line-height: 2; }
+.fm-list li::before {
+  content: ""; position: absolute; inset-inline-start: 2px; top: .7em;
+  width: 8px; height: 8px; border-radius: 50%; background: #c8a45c;
+}
+
+/* ---------- Daal removed (tools/remove-daal.js): home grids sized for 4 products / 5 photos ---------- */
+@media (min-width: 768px) {
+  main ul.lg\:grid-cols-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  main ul.md\:grid-cols-6 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+@media (min-width: 1024px) {
+  main ul.lg\:grid-cols-5 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+/* ---------- Team page (tools/team-page.js): leaders centred on top, members grid below ---------- */
+.tm { display: grid; gap: 64px; }
+.tm-grid { display: grid; gap: 24px; }
+.tm-leaders { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 860px; width: 100%; margin: 0 auto; }
+.tm-members { grid-template-columns: repeat(auto-fit, minmax(220px, 264px)); justify-content: center; }
+@media (max-width: 640px) { .tm-leaders { grid-template-columns: 1fr; } .tm { gap: 48px; } }
+.tm-card {
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  background: #fff; border: 1px solid #e6dfcc; border-radius: 18px;
+  padding: 36px 24px 30px;
+  box-shadow: 0 18px 40px -30px rgba(16, 45, 36, .45);
+}
+.tm-member { padding: 28px 20px 24px; }
+.tm-photo {
+  border-radius: 50%; object-fit: cover; flex: none;
+  box-shadow: 0 0 0 4px #fff, 0 0 0 6px #c8a45c;
+  margin-bottom: 18px;
+}
+img.tm-photo { object-position: 50% 28%; background: #e6dfcc; }   /* faces sit in the upper part of portraits */
+.tm-photo-lead { width: 168px; height: 168px; }
+.tm-photo-member { width: 116px; height: 116px; margin-bottom: 14px; }
+.tm-initials {
+  display: grid; place-items: center;
+  background: radial-gradient(circle at 30% 25%, #1d4a3c, #102d24 70%);
+  color: #c8a45c; font-family: Georgia, "Times New Roman", serif; letter-spacing: .04em;
+}
+.tm-photo-lead.tm-initials { font-size: 52px; }
+.tm-photo-member.tm-initials { font-size: 34px; }
+.tm-social-soon ~ * {}
+.tm-name { font-family: Georgia, "Times New Roman", serif; color: #102d24; font-size: 25px; line-height: 1.25; }
+.tm-member .tm-name { font-size: 19px; }
+:lang(ur) .tm-name { font-family: inherit; font-weight: 700; line-height: 1.8; }
+.tm-role { margin-top: 6px; color: #9a7a35; font-size: 12.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+:lang(ur) .tm-role { letter-spacing: 0; text-transform: none; font-size: 15px; }
+.tm-social { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 16px; }
+.tm-social > a, .tm-social > span {
+  display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%;
+  border: 1px solid rgba(16, 45, 36, .25); color: #102d24;
+}
+.tm-social > a:hover { background: #102d24; border-color: #102d24; color: #c8a45c; }
+.tm-social-soon > span { opacity: .3; }
+.tm-social > span.tm-link-soon { opacity: .6; cursor: default; }   /* icon shown, link not added yet */
+.tm-head { text-align: center; }
+.tm-head .eyebrow { justify-content: center; }
+/* placeholder members: a person outline instead of initials */
+.tm-member .tm-initials:empty::before {
+  content: ""; width: 46px; height: 46px; background: #c8a45c; opacity: .55;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2c-4.4 0-8 2.2-8 5v1h16v-1c0-2.8-3.6-5-8-5z'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2c-4.4 0-8 2.2-8 5v1h16v-1c0-2.8-3.6-5-8-5z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tm-card { transition: translate .25s ease, box-shadow .25s ease, border-color .25s ease; }
+  .tm-card:hover { translate: 0 -5px; box-shadow: 0 26px 46px -28px rgba(16, 45, 36, .55); border-color: rgba(200, 164, 92, .7); }
+  .tm-social > a { transition: background-color .2s ease, color .2s ease, border-color .2s ease; }
+}
+
+/* ---------- Social icons that are linked to a real account (tools/social-links.js); the rest stay dimmed ---------- */
+a.social-live { cursor: pointer; }
+a.social-dark { color: rgba(247, 244, 235, .95) !important; border-color: rgba(247, 244, 235, .45) !important; }
+a.social-dark:hover { color: #c8a45c !important; border-color: #c8a45c !important; }
+a.social-light { color: #102d24 !important; border-color: rgba(16, 45, 36, .45) !important; }
+a.social-light:hover { color: #f7f4eb !important; background-color: #102d24 !important; border-color: #102d24 !important; }
+:is(main, footer, aside) a.social-live { transition: color .2s ease, border-color .2s ease, background-color .2s ease; }
+
+/* ---------- Top bar: phone numbers and address removed; social icons stay on the far side ---------- */
+.container-site.h-10 > ul:first-child { display: none !important; }
+.container-site.h-10 > ul:first-child + div { margin-inline-start: auto; }
+.container-site.h-10 > div > span[aria-hidden="true"] { display: none; }   /* divider before the (moved) language link */
+
+/* ---------- Home: quick-link cards under the hero (Donate / Our essentials / Call us / Head office) removed ---------- */
+main > section[class~="-mt-20"] { display: none !important; }
+/* the hero kept extra bottom space for those overlapping cards; take most of it back */
+main > section:has(+ section[class~="-mt-20"]) .container-site.pb-28 { padding-bottom: 3.5rem; }
+
+/* ---------- Footer polish ---------- */
+footer.surface-dark {
+  position: relative;
+  background-image:
+    radial-gradient(rgba(200, 164, 92, .08) 1px, transparent 1px),
+    linear-gradient(180deg, #0e2b23 0%, #091c16 100%);
+  background-size: 18px 18px, auto;
+}
+/* gold accent line along the top edge */
+footer.surface-dark::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #c8a45c 20%, #e3c98a 50%, #c8a45c 80%, transparent);
+}
+/* column headings get a short gold bar */
+footer p.uppercase::after {
+  content: "";
+  display: block;
+  width: 32px;
+  height: 2px;
+  margin-top: 8px;
+  border-radius: 2px;
+  background: currentColor;
+  opacity: .75;
+}
+/* badge ring */
+footer .flex.items-center.gap-4 > img { border-radius: 50%; box-shadow: 0 0 0 2px rgba(200, 164, 92, .4); }
+/* links: gold + a small nudge on hover */
+footer nav a { transition: color .2s ease, transform .2s ease; }
+footer nav a:hover { color: #c8a45c; transform: translateX(4px); text-decoration: none; }
+[dir="rtl"] footer nav a:hover { transform: translateX(-4px); }
+footer a[href^="tel:"], footer a[href*="google.com/maps"] { transition: color .2s ease; }
+footer a[href^="tel:"]:hover, footer a[href*="google.com/maps"]:hover { color: #c8a45c; }
+/* social icons a little easier to see */
+footer span[role="img"] { border-color: rgba(247, 244, 235, .22) !important; color: rgba(247, 244, 235, .55) !important; }
+/* donate button */
+footer a[href$="/donate"] {
+  box-shadow: 0 10px 24px -12px rgba(200, 164, 92, .9);
+  transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease;
+}
+footer a[href$="/donate"]:hover { transform: translateY(-2px); box-shadow: 0 14px 28px -12px rgba(200, 164, 92, 1); }
+/* bottom bar + back-to-top */
+footer .border-t.border-ivory\/10 { background: rgba(0, 0, 0, .2); }
+footer a.footer-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  padding: 4px 14px;
+  border: 1px solid rgba(200, 164, 92, .5);
+  border-radius: 9999px;
+  color: #c8a45c;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color .2s ease, color .2s ease;
+}
+footer a.footer-top:hover { background: #c8a45c; color: #102d24; }
+@media (min-width: 768px) { footer a.footer-top { align-self: center; } }
+
+/* ---------- Extra animations (all skipped when the visitor prefers reduced motion) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes ah-in    { from { opacity: 0; transform: translateY(10px); } }
+  @keyframes ah-beat  { 0%, 60%, 100% { transform: scale(1); } 15% { transform: scale(1.22); } 30% { transform: scale(1); } 45% { transform: scale(1.14); } }
+  @keyframes ah-shine { from { left: -80%; } to { left: 140%; } }
+  @keyframes ah-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+  @keyframes ah-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes ah-up    { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+
+  /* page content eases in */
+  main { animation: ah-in .55s ease-out backwards; }
+
+  /* (no animations at all in the header - see the header rule further down) */
+
+  /* donate buttons outside the header: shine sweep on hover + a gentle heartbeat on the heart icon */
+  a[href$="/donate"]:not(header *) { position: relative; overflow: hidden; }
+  a[href$="/donate"]:not(header *)::before {
+    content: "";
+    position: absolute;
+    top: 0; left: -80%;
+    width: 55%; height: 100%;
+    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .5), transparent);
+    transform: skewX(-20deg);
+    pointer-events: none;
+  }
+  a[href$="/donate"]:not(header *):hover::before { animation: ah-shine .85s ease; }
+  a[href$="/donate"]:not(header *) svg { transform-origin: center; animation: ah-beat 2.8s ease-in-out infinite; }
+
+  /* cards lift on hover */
+  main li.rounded-xl.border, main figure.rounded-xl {
+    transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+  }
+  main li.rounded-xl.border:hover, main figure.rounded-xl:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 38px -24px rgba(16, 45, 36, .5);
+    border-color: rgba(200, 164, 92, .7);
+  }
+  /* product / gallery pictures zoom slowly inside their frame */
+  main article img, main li.aspect-square img { transition: transform .6s ease; }
+  main article:hover img, main li.aspect-square:hover img { transform: scale(1.07); }
+
+  /* hero badge floats */
+  img.rise[src*="badge"] { animation: rise .8s cubic-bezier(.2, .7, .2, 1) .1s both, ah-float 5s ease-in-out .9s infinite; }
+
+  /* (scroll reveals for sections, cards and footer are done by /enhance.js in every browser) */
+
+  /* gold eyebrow lines draw in on page load */
+  @keyframes ah-line { from { scale: 0 1; } to { scale: 1 1; } }
+  .eyebrow > span[aria-hidden="true"] { transform-origin: left center; animation: ah-line .8s cubic-bezier(.2, .7, .2, 1) .25s backwards; }
+  [dir="rtl"] .eyebrow > span[aria-hidden="true"] { transform-origin: right center; }
+
+  /* arrows in links and buttons nudge forward on hover (not in the header) */
+  :is(main, footer) :is(a, button) > svg:last-child:not(:first-child) { transition: translate .25s ease; }
+  :is(main, footer) :is(a, button):hover > svg:last-child:not(:first-child) { translate: 4px 0; }
+  [dir="rtl"] :is(main, footer) :is(a, button):hover > svg:last-child:not(:first-child) { translate: -4px 0; }
+
+  /* buttons press in slightly when clicked (not in the header) */
+  :is(main, footer) :is(a[class*="rounded-md"], a[class*="rounded-full"], button):active { scale: .97; }
+  :is(main, footer) :is(a[class*="rounded-md"], a[class*="rounded-full"]) { transition-property: color, background-color, border-color, box-shadow, transform, scale, translate; }
+}
+
+/* ---------- Header: completely still. No animations or transitions anywhere in it. ----------
+   The current page's menu item is bold with the gold underline (like "Home"); nothing else moves. */
+header, header *, header *::before, header *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* ---------- Smooth page-to-page transitions (Chrome / Edge; other browsers just load normally) ---------- */
+@view-transition { navigation: auto; }
+header.sticky { view-transition-name: site-header; }   /* header stays put while the page content cross-fades */
+/* the header itself switches instantly (no cross-fade, so the active-page underline doesn't animate) */
+::view-transition-group(site-header), ::view-transition-new(site-header) { animation: none; }
+::view-transition-old(site-header) { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root) { animation: .28s ease both ah-vt-out; }
+  ::view-transition-new(root) { animation: .38s cubic-bezier(.2, .7, .2, 1) both ah-vt-in; }
+  @keyframes ah-vt-out { to { opacity: 0; } }
+  @keyframes ah-vt-in { from { opacity: 0; translate: 0 12px; } }
+}
+@media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }
+
+/* ---------- Polish ---------- */
+html { scroll-padding-top: 96px; scrollbar-color: #c8a45c #f7f4eb; scrollbar-width: thin; }
+body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; }
+::selection { background: #c8a45c; color: #102d24; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #f7f4eb; }
+::-webkit-scrollbar-thumb { background: #c8a45c; border-radius: 9999px; border: 2px solid #f7f4eb; }
+::-webkit-scrollbar-thumb:hover { background: #a8873f; }
+a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 2px solid #c8a45c; outline-offset: 3px; border-radius: 6px; }
+input:focus-visible, select:focus-visible, textarea:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(200, 164, 92, .45); border-color: #c8a45c; }
+img { -webkit-user-drag: none; }
+
+/* Small-screen fixes on top of the mirrored stylesheet. */
+html, body { overflow-x: clip; }
+
+@media (max-width: 520px) {
+  header .container-site { gap: .5rem; }
+  /* logo may shrink and wrap instead of pushing the buttons off-screen */
+  /* (first link = the logo, in English and Urdu) */
+  header .container-site > a:first-child { flex-shrink: 1; min-width: 0; gap: .5rem; }
+  header .container-site > a:first-child img { width: 36px; height: 36px; flex: none; }
+  header .container-site > a:first-child span { font-size: 15px; min-width: 0; white-space: normal; }
+  /* right-hand group: language + donate + menu */
+  header .container-site > div { flex: none; gap: .375rem; }
+  header .container-site > div a { padding-inline: .75rem; white-space: nowrap; }
+  header .container-site > div > a[hreflang] { min-height: 40px; padding: 0 10px; font-size: 14px; }
+  header .container-site > div > button { width: 44px; height: 44px; }
+}
+@media (max-width: 400px) {
+  header .container-site > a:first-child span { font-size: 14px; }
+  header .container-site > div > a[hreflang] { padding: 0 8px; font-size: 13px; }
+  header .container-site > div > a[href$="/donate"] { width: 42px; height: 42px; padding: 0; }
+}
